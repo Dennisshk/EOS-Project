@@ -61,13 +61,17 @@ So kann der Return-Wert falsch sein. -> x29 und x30 auch absichern
 
 Eingabe funktionierte nicht, obwohl alles richtig eingerichtet war. Exception Vektor wurde trotzdem nie aufgerufen. -> HCR_EL2.IMO muss auf 1 gesetzt werden.
 
+W5 :
+
+
+
+
 
 Anleitung Qemu:
 
 1. Mit Kernel-Konfiguration den Build erstellen
 2. Im Terminal mit "bash qemu.sh" Qemu starten
 3. Mit Debugger-Konfiguration den Debugger verbinden lassen
-4. In Qemu "Paused" auf false setzen
-5. Im Terminal mit "bash qemu.sh" kann nun eine Eingabe geschrieben werden. Sie erscheint NICHT als Text.
-6. In Qemu "Paused" wieder auf true setzen.
-7. Im Debugger die Variablen auslesen
+4. In Qemu wird "Paused" durch die verbindung mit dem Debugger auf false gesetzt
+5. Im Terminal mit "bash qemu.sh" kann nun eine Eingabe geschrieben werden. Sie erscheint nicht als Text.
+6. Bei Breakpoints setzt der Debugger Qemu automatisch auf Paused. Durch Continue im Debugger wieder laufen lassen.

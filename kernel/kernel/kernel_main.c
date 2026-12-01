@@ -12,6 +12,7 @@ uint64_t kernel_main() {
     WRITE_IRQ_ENABLE_2(1u << 25);
 
     uart_config();
+
     uart_string("Welcome to BACKPAPIER-OS");
     uart_string("\n");
     uart_string("Building A Core Kernel, Primarily as Project Intended for Expected Results - Operating System");
