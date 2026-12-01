@@ -29,12 +29,26 @@
 
 
 
-void handle_uart_interrupt(){
-    while (!(READ_FR() & (1u << 4))){
-        char input = (char)READ_DR();
+#define UART_BUFFER_SIZE 128
+void handle_uart_interrupt(void) {
+    static char buffer[UART_BUFFER_SIZE]; // In C static in Methode: Variable nur in Funktion sichtbar, sonst nur einmal initialisiert
+    static uint16_t actualIndex = 0;
 
-        uart_char(input);
-        //uart_string(input);
+    while (!(READ_FR() & (1u << 4))) {
+        const char input = (char) READ_DR();
+
+        if (input == '\r' || input == '\n') { //Carriage Return oder Line Feed
+            buffer[actualIndex] = '\0';  // String Ende
+            uart_string(buffer);
+            uart_char('\n'); // Nächste Zeile
+
+            actualIndex = 0;
+        } else {
+            if (actualIndex < UART_BUFFER_SIZE) {
+                buffer[actualIndex] = input;
+                actualIndex++;
+            }
+        }
     }
 }
 
