@@ -8,7 +8,17 @@ _interruptStart:
     // Lädt Adresse des vektors (label später definiert), speichert sie in vbar_el2 -> msr für spezielles system register, ldr für allgemeines register
     ldr x0,=vectors
     msr vbar_el2,x0
+
+    // Maskierung für Interrupts
     msr daif,xzr
+
+    // IMO = 4. Register in HCR_EL2, 1 = lässt Interrupts in EL2 durch
+    mrs x0, HCR_EL2
+    orr x0, x0, #(1 << 4)  // orr = bitwise or
+    msr HCR_EL2, x0
+
+    // isb = Änderungen direkt wirksam machen
+    isb
     ret
 
 

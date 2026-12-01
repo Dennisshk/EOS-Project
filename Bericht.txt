@@ -42,23 +42,23 @@ Im Dokument fehlte eine 0 bei "base adderss 0x7E20100"
 
 W4 Eingabe:
 
-Das Dokument im OSDevWiki ist auf EL1 ausgelegt -> Es muss darauf geachtet werden es mit EL2 zu ersetzen
+Das Dokument im OSDevWiki ist auf EL1 ausgelegt. -> Es muss darauf geachtet werden es mit EL2 zu ersetzen
 Allgemein ist das Skript dort nur ein Test-Skript. Man muss es noch einbinden, z.B. globale Labels setzen und diese von boot.S aus aufrufen und ein
-ret bei dem ursprünglichen interruptStart-Label setzen, da dies sonst in einer Endlosschleife beim booten endet (Standard beim Test-Skript).
+ret bei dem ursprünglichen interruptStart-Label setzen, da dies sonst in einer Endlosschleife beim Booten endet (Standard beim Test-Skript).
 Auch in den Linker muss die Tabelle rein.
 
-Interessanterweise gibt es keine Möglichkeit die x0-x28 Register in einer Schleife zu speichern => Als Makros ausschreiben, stp und ldp als pair
+Interessanterweise gibt es keine Möglichkeit die x0-x28 Register in einer Schleife zu speichern. => Als Makros ausschreiben, stp und ldp als pair
 reduzieren den Code durch paarweises Speichern/Laden
 
 Es ist verwirrend gewesen, dass man einmal in ENABLE_IRQ_2 Interrupts erlauben muss und zusätzlich in IMSC, wo dann auch der Receive Timeout Interrupt
 verfügbar ist. Hier wurde der Unterschied zwischen uart-Einstellung und Interrupt-Einstellung deutlich.
 
-Das Verschieben von C-Header Dateien ist anscheinend für CLion "too complex" bzw. CLion hängt sich da gerne auf -> Bevor man Header-Dateien verschiebt
+Das Verschieben von C-Header Dateien ist anscheinend für CLion "too complex" bzw. CLion hängt sich da gerne auf. -> Bevor man Header-Dateien verschiebt,
 sollte alles sicherheitshalber gespeichert werden.
 
 x29 und x30 auch absichern?
 
-Aktueller Bug: Eingabe funktioniert nicht, obwohl alles eigentlich richtig eingerichtet. Interrupt Flags werden auch gesetzt, aber Exception Vektor wird nie aufgerufen. Daif und vbar_el2 sind gesetzt und auch die Offsets stimmen.
+Eingabe funktionierte nicht, obwohl alles richtig eingerichtet war. Exception Vektor wurde trotzdem nie aufgerufen. -> HCR_EL2.IMO muss auf 1 gesetzt werden.
 
 
 Anleitung Qemu:

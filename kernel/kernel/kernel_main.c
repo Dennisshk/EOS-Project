@@ -19,3 +19,8 @@ uint64_t kernel_main() {
     volatile int c = a - b;
     return 0;
 }
+
+uint64_t test(){
+    uart_string("Getestet");
+    return 0;
+}
