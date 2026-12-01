@@ -12,7 +12,13 @@ uint64_t kernel_main() {
     WRITE_IRQ_ENABLE_2(1u << 25);
 
     uart_config();
-    uart_string("Backpapier");
+    uart_string("Welcome to BACKPAPIER");
+    uart_string("\n");
+    uart_string("Building A Core Kernel, Primarily as Project Intended for Expected Results.");
+    uart_string("\n\n");
+
+    // Maskierung der Interrupts entfernen, Interrupts erst nach Welcome Message möglich
+    __asm__ __volatile__ ("msr daif, xzr");
 
     volatile int a = 5;
     volatile int b = 7;

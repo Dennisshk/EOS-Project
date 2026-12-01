@@ -9,9 +9,6 @@ _interruptStart:
     ldr x0,=vectors
     msr vbar_el2,x0
 
-    // Maskierung für Interrupts
-    msr daif,xzr
-
     // IMO = 4. Register in HCR_EL2, 1 = lässt Interrupts in EL2 durch
     mrs x0, HCR_EL2
     orr x0, x0, #(1 << 4)  // orr = bitwise or
