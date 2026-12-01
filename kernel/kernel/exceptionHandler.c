@@ -43,7 +43,6 @@ void handle_uart_interrupt(){
 
 
 void handle_exception_IRQ_same_el_with_SP_ELx(){
-    uart_string("handle");
     if (READ_IRQ_BASIC_PENDING() & (1u << 19)) { //Uart Interrupt
         uint32_t interruptTypes = READ_MIS();
         if (interruptTypes & (1u << 4)) {// Receive Interrupt

@@ -56,7 +56,8 @@ verfügbar ist. Hier wurde der Unterschied zwischen uart-Einstellung und Interru
 Das Verschieben von C-Header Dateien ist anscheinend für CLion "too complex" bzw. CLion hängt sich da gerne auf. -> Bevor man Header-Dateien verschiebt,
 sollte alles sicherheitshalber gespeichert werden.
 
-x29 und x30 auch absichern?
+x30 speichert die Return Adresse. Da "bl handle_exception_IRQ_same_el_with_SP_ELx" aufgerufen wird, wird die Adresse im Exception-Handler überschrieben.
+So kann der Return-Wert falsch sein. -> x29 und x30 auch absichern
 
 Eingabe funktionierte nicht, obwohl alles richtig eingerichtet war. Exception Vektor wurde trotzdem nie aufgerufen. -> HCR_EL2.IMO muss auf 1 gesetzt werden.
 

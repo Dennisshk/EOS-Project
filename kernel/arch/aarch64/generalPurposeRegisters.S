@@ -28,13 +28,15 @@
     push x22, x23
     push x24, x25
     push x26, x27
+    push x28, x29
     sub sp,sp, #16
-    str x28, [sp]
+    str x30, [sp]
 .endm
 
 .macro pop_all
-    ldr x28, [sp]
+    ldr x30, [sp]
     add sp, sp, #16
+    pop x28, x29
     pop x26, x27
     pop x24, x25
     pop x22, x23
